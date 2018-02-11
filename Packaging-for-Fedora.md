@@ -12,6 +12,7 @@
 * [Package Review Guidelines](https://fedoraproject.org/wiki/Packaging:ReviewGuidelines)
 # Tools
 * [RPM Package Manager](http://rpm.org/index.html)
+* [mock](https://github.com/rpm-software-management/mock/wiki)
 * rpmbuild
 * rpmlint
 * fedpkg

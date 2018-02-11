@@ -9,6 +9,7 @@
 * [Packaging:WeakDepedencies](https://fedoraproject.org/wiki/Packaging:WeakDependencies)
 * [Packaging:PkgConfigBuild](https://fedoraproject.org/wiki/Packaging:PkgConfigBuildRequires)
 * [Hoq to check for ABI changes in a package](https://fedoraproject.org/wiki/How_to_check_for_ABI_changes_in_a_package)
+* [Package Review Guidelines](https://fedoraproject.org/wiki/Packaging:ReviewGuidelines)
 # Tools
 * [RPM Package Manager](http://rpm.org/index.html)
 * rpmbuild

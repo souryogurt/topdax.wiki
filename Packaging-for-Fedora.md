@@ -10,6 +10,7 @@
 * [Packaging:PkgConfigBuild](https://fedoraproject.org/wiki/Packaging:PkgConfigBuildRequires)
 * [Hoq to check for ABI changes in a package](https://fedoraproject.org/wiki/How_to_check_for_ABI_changes_in_a_package)
 * [Package Review Guidelines](https://fedoraproject.org/wiki/Packaging:ReviewGuidelines)
+
 # Tools
 * [RPM Package Manager](http://rpm.org/index.html)
 * [mock](https://github.com/rpm-software-management/mock/wiki)
@@ -17,6 +18,10 @@
 * rpmlint
 * fedpkg
 * check-rpaths
+* [koji](https://fedoraproject.org/wiki/Koji)
+
+# Services
+* [Fedora Copr](https://copr.fedorainfracloud.org/)
 
 > Must support:
 

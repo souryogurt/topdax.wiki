@@ -16,6 +16,13 @@
 * fedpkg
 * check-rpaths
 
+> Must support:
+
+> ARM-hfp (32-bit, little-endian, hfp for ARMv7->) (as of Fedora 20)
+
+> x86 (32-bit for i686->) (until Fedora 25)
+
+> x86_64 (64-bit)
 
 > Need INSTALL and CHANGELOG
 

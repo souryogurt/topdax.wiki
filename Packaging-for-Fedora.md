@@ -1,3 +1,56 @@
+# Steps
+Install required tools:
+```sh
+sudo dnf install fedora-packager fedora-review
+```
+If you have no special user for building packages on your system, then create one:
+```sh
+sudo adduser packager
+sudo usermod -a -G mock packager
+```
+
+Use this .spec file
+```spec
+Name:           topdax
+Version:        0.1
+Release:        1%{?dist}
+Summary:        Simple Linux application that renders triangle using Vulkan API
+
+License:        WTFPL
+URL:            https://github.com/souryogurt/%{name}
+Source0:        https://github.com/souryogurt/%{name}-%{version}.tar.gz
+
+BuildRequires:  gcc
+BuildRequires:  make
+BuildRequires:  check-devel
+
+%description
+Simple Linux application that renders triangle using Vulkan API.
+
+%prep
+%autosetup
+
+%build
+%configure
+%make_build
+
+%check
+make check
+
+%install
+rm -rf $RPM_BUILD_ROOT
+%make_install
+
+%files
+%license LICENSE
+%doc README.md
+%{_bindir}/%{name}
+
+%changelog
+* Sun Feb 11 2018 Egor Artemov <egor.artemov@gmail.com> -               0.1 -1
+- First topdax package
+```
+
 # Documents
 * [How to create a GNU Hello RPM package](https://fedoraproject.org/wiki/How_to_create_a_GNU_Hello_RPM_package)
 * [Creating RPM Packages with Fedora](https://fedoraproject.org/wiki/How_to_create_an_RPM_package)
@@ -46,3 +99,15 @@
 > If the source code of the package provides a test suite, it should be executed in the %check section, whenever it is practical to do so.
 
 > Packages in the Fedora buildsystem are built in a mock chroot with no access to the internet. Packages must not depend or or use any network resources that they do not themselves create (i.e., for tests). In no cases should source code be downloaded from any external sources, only from the lookaside cache and/or the Fedora git repository.
+
+```
+Marking packages as installed by the group:
+ @Buildsystem building group      make          shadow-utils          tar           
+                                  rpm-build     findutils             bash          
+                                  cpio          gzip                  sed           
+                                  unzip         xz                    diffutils     
+                                  gawk          which                 info          
+                                  patch         coreutils             fedora-release
+                                  bzip2         redhat-rpm-config     grep          
+                                  gcc-c++       util-linux            gcc           
+```

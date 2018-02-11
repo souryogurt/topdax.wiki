@@ -1,4 +1,6 @@
 # Documents
+* [How to create a GNU Hello RPM package](https://fedoraproject.org/wiki/How_to_create_a_GNU_Hello_RPM_package)
+* [Creating RPM Packages with Fedora](https://fedoraproject.org/wiki/How_to_create_an_RPM_package)
 * [Fedora Packaging Guidelines](https://fedoraproject.org/wiki/Packaging:Guidelines) or [Draft](https://fedoraproject.org/wiki/User:Vondruch/Draft_RawhideGuidelines)
 * [Guidelines for Naming Fedora Packages](https://fedoraproject.org/wiki/Packaging:Naming)
 * [Guidelines for Versioning Fedora Packages](https://fedoraproject.org/wiki/Packaging:Versioning)

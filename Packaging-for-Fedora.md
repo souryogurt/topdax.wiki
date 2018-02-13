@@ -1,3 +1,30 @@
+# Building in docker
+Run fedora container
+```sh
+$ sudo docker run -ti --rm --cap-add=SYS_ADMIN fedora /bin/bash
+```
+
+Then update packets in container
+```sh
+$ dnf update
+```
+
+Then install required tools for building SRPM and RPM
+```sh
+$ dnf install rpm-build rpmlint rpmdevtools mock
+```
+
+Create packager user and add it to `mock` group:
+```sh
+$ adduser packager
+$ usermod -a -G mock packager
+```
+Initialize rpm build tree:
+```sh
+$ su - packager
+$ rpmdev-setuptree
+```
+
 # Steps
 Install required tools:
 ```sh

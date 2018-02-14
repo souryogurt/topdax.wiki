@@ -25,9 +25,9 @@ However, a testing version of RPM usually made from the particular point in soft
 
 Another difference between testing version and released version of RPM is a value of `Version:` field that you [must fill according to guideline](https://fedoraproject.org/wiki/Packaging:Versioning).
 
-A result of processing `*.spec` file is source RPM package (or SRPM). An SRPM package contains source code of software and `*.spec` file as you have created before. Then, you can transform `*.srpm` to `*.rpm` package that contains compiled executables for particular CPU architecture, by compiling the SRPM yourself, or by sending it to package building service such as [Fedora Copr](https://copr.fedorainfracloud.org/) or [Open Build System](http://openbuildservice.org/).
+A result of processing `*.spec` file is source RPM package (or SRPM). An SRPM package contains source code of software and `*.spec` file as you have created before. Then, you can transform SRPM to RPM package that contains compiled executables for particular CPU architecture, by compiling the SRPM on your computer, or by sending it to package building service such as [Fedora Copr](https://copr.fedorainfracloud.org/) or [Open Build System](http://openbuildservice.org/).
 
-Let's make `*.spec` file and build `*.srpm` package first.
+Let's make `*.spec` file and build SRPM package for released source tarball first.
 
 ## Build SRPM for released source tarball
 Create `*.spec` file, for the released source tarball. Place it into `~/rpmbuild/SPECS/` folder and name it same as a source tarball without version. For example, if source tarball called `topdax-0.1.0.tar.gz` then you must name the `*.spec` file as `topdax.spec`.
@@ -74,3 +74,7 @@ rm -rf $RPM_BUILD_ROOT
 - First topdax package
 ```
 
+You can find what all these fields mean in [official documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html-single/rpm_packaging_guide/index#preamble-items) but right now, just check:
+* `Name:` field must contain the name of the package, that is `topdax`.
+* `Version: ` field must contain version as specified in the name of source tarball, that is `0.1.0`.
+* You need to add a changelog after `%changelog` line but before the last log line (e.g., using `\c` in VIM) that shows what changed since the last release.

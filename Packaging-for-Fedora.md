@@ -25,11 +25,11 @@ However, a testing version of RPM usually made from the particular point in soft
 
 Another difference between testing version and released version of RPM is a value of `Version:` field that you [must fill according to guideline](https://fedoraproject.org/wiki/Packaging:Versioning).
 
-Result of processing `*.spec` file is `*.srpm` package. A `*.srpm` package contains source code of software and `*.spec` file as you have created before. Then, you can transform `*.srpm` to `*.rpm` package that contains compiled executables for particular CPU architecture, by compiling the SRPM yourself, or by sending it to special package building service such as [Fedora Copr](https://copr.fedorainfracloud.org/) or [Open Build System](http://openbuildservice.org/).
+A result of processing `*.spec` file is source RPM package (or SRPM). An SRPM package contains source code of software and `*.spec` file as you have created before. Then, you can transform `*.srpm` to `*.rpm` package that contains compiled executables for particular CPU architecture, by compiling the SRPM yourself, or by sending it to package building service such as [Fedora Copr](https://copr.fedorainfracloud.org/) or [Open Build System](http://openbuildservice.org/).
 
 Let's make `*.spec` file and build `*.srpm` package first.
 
-## Build SRPM for released source tarball.
+## Build SRPM for released source tarball
 Create `*.spec` file, for the released source tarball. Place it into `~/rpmbuild/SPECS/` folder and name it same as a source tarball without version. For example, if source tarball called `topdax-0.1.0.tar.gz` then you must name the `*.spec` file as `topdax.spec`.
 
 Use this `*.spec` file as a template:

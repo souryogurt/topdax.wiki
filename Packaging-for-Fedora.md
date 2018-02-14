@@ -1,42 +1,25 @@
-# Building in docker
-Run fedora container
-```sh
-$ sudo docker run -ti --rm --cap-add=SYS_ADMIN fedora /bin/bash
-```
-
-Then update packets in container
-```sh
-$ dnf update
-```
-
-Then install required tools for building SRPM and RPM
+# Packaging for Fedora
+Install required tools for building SRPM and RPM
 ```sh
 $ dnf install rpm-build rpmlint rpmdevtools mock
 ```
 
-Create packager user and add it to `mock` group:
+If you have no special user for building packages on your system, then create one and add it to `mock` group:
 ```sh
 $ adduser packager
 $ usermod -a -G mock packager
 ```
+
 Initialize rpm build tree:
 ```sh
 $ su - packager
 $ rpmdev-setuptree
 ```
+The last command will create `~/rpmbuild` directory that contains `BUILD`, `RPMS`, `SOURCES`, `SPECS` and `SRPMS` folders, where you will store all required files for building SRPM and RPM. 
 
-# Steps
-Install required tools:
-```sh
-sudo dnf install fedora-packager fedora-review
-```
-If you have no special user for building packages on your system, then create one:
-```sh
-sudo adduser packager
-sudo usermod -a -G mock packager
-```
+Let's create spec file, for the package. Place it into `~/rpmbuild/SPECS/` and name it as package e.g., topdax.spec .
 
-Use this .spec file
+Use this .spec file as template:
 ```spec
 Name:           topdax
 Version:        0.1

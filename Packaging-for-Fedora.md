@@ -23,7 +23,7 @@ You are starting to build binary package, by creating `*.spec` file that defines
 The `* .spec` file for the released version of software and version for testing is different in few details. Usually, you are building the RPM for the released source tarball attached to the tag on GitHub or stored on the project's server.
 However, a testing version of RPM usually made from the particular point in software development history, by grabbing sources snapshot by yourself. So for testing, you should make source tarball yourself too and [define this difference](https://fedoraproject.org/wiki/Packaging:SourceURL) in `Source0:` field of `*.spec` file.
 
-Another difference between testing version and released version of RPM is a value of `Version:` field that you [must fill according to specification](https://fedoraproject.org/wiki/Packaging:Versioning).
+Another difference between testing version and released version of RPM is a value of `Version:` field that you [must fill according to guideline](https://fedoraproject.org/wiki/Packaging:Versioning).
 
 Result of processing `*.spec` file is `*.srpm` package. A `*.srpm` package contains source code of software and `*.spec` file as you have created before. Then, you can transform `*.srpm` to `*.rpm` package that contains compiled executables for particular CPU architecture, by compiling the SRPM yourself, or by sending it to special package building service such as [Fedora Copr](https://copr.fedorainfracloud.org/) or [Open Build System](http://openbuildservice.org/).
 

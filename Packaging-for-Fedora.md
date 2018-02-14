@@ -11,7 +11,7 @@ $ adduser packager
 $ usermod -a -G mock packager
 ```
 
-Now log as your new user and initialise rpm build tree:
+Now log as your new user and initialize RPM build tree:
 ```sh
 $ su --login packager
 $ rpmdev-setuptree
@@ -21,12 +21,16 @@ The last script creates `~/rpmbuild` directory that contains `BUILD`, `RPMS`, `S
 You are starting to build binary package, by creating `*.spec` file that defines how to compile software, what the build and runtime dependencies, and what data to include in the target RPM.
 
 The `* .spec` file for the released version of software and version for testing is different in few details. Usually, you are building the RPM for the released source tarball attached to the tag on GitHub or stored on the project's server.
-However, a testing version of RPM usually made from the particular point in software development history, without a source tarball from a developer. So you [must define this difference](https://fedoraproject.org/wiki/Packaging:SourceURL) in `Source0:` field of `*.spec` file.
+However, a testing version of RPM usually made from the particular point in software development history, by grabbing sources snapshot by yourself. So for testing, you should make source tarball yourself too and [define this difference](https://fedoraproject.org/wiki/Packaging:SourceURL) in `Source0:` field of `*.spec` file.
 
 Another difference between testing version and released version of RPM is a value of `Version:` field that you [must fill according to specification](https://fedoraproject.org/wiki/Packaging:Versioning).
 
+Result of processing `*.spec` file is `*.srpm` package. A `*.srpm` package contains source code of software and `*.spec` file as you have created before. Then, you can transform `*.srpm` to `*.rpm` package that contains compiled executables for particular CPU architecture, by compiling the SRPM yourself, or by sending it to special package building service such as [Fedora Copr](https://copr.fedorainfracloud.org/) or [Open Build System](http://openbuildservice.org/).
+
+Let's make `*.spec` file and build `*.srpm` package first.
+
 ## Build SRPM for released source tarball.
-Let's create `*.spec` file, for the released source tarball. Place it into `~/rpmbuild/SPECS/` folder and name it same as a source tarball without version, e.g. `topdax.spec`.
+Create `*.spec` file, for the released source tarball. Place it into `~/rpmbuild/SPECS/` folder and name it same as a source tarball without version. For example, if source tarball called `topdax-0.1.0.tar.gz` then you must name the `*.spec` file as `topdax.spec`.
 
 Use this `*.spec` file as a template:
 ```spec

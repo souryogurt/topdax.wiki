@@ -77,3 +77,9 @@ You can find what all these fields mean in [official documentation](https://acce
 * `Name:` field must contain the name of the package, that is `topdax`.
 * `Version: ` field must contain version as specified in the name of source tarball, that is `0.1.0`.
 * You need to add a changelog after `%changelog` line but before the last log line (e.g., using `\c` in VIM) that shows what changed since the last release.
+
+Now, when you have correct `*.spec` file in `~/rpmbuild/SPECS`, you need to package it with a software source code to get SRPM. So next step is to download a source tarball and store in `~/rpmbuild/SOURCES`. You can do this using standard `wget` or `curl` tool, but there is a better script for this job that included in `rpmdevtools` package you have installed and called `spectool`. 
+```sh
+$ spectool -g -A -R ~/rpmbuild/SPECS/topdax.spec
+``` 
+It reads `*.spec` file, downloads source code specified in `Source 0` field and stores it in `~/rpmbuild/SOURCES/`.

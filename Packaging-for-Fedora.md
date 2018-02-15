@@ -45,7 +45,7 @@ Source0:        https://github.com/souryogurt/%{name}/releases/download/v%{versi
 
 BuildRequires:  gcc
 BuildRequires:  make
-BuildRequires:  check-devel
+BuildRequires:  pkgconfig(check)
 
 %description
 Simple Linux application that renders triangle using Vulkan API.
@@ -61,7 +61,6 @@ Simple Linux application that renders triangle using Vulkan API.
 make check
 
 %install
-rm -rf $RPM_BUILD_ROOT
 %make_install
 
 %files

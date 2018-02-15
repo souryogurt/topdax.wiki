@@ -25,7 +25,7 @@ However, a testing version of RPM usually made from the particular point in soft
 
 Another difference between testing version and released version of RPM is a value of `Version:` field that you [must fill according to guideline](https://fedoraproject.org/wiki/Packaging:Versioning).
 
-A result of processing `*.spec` file is source RPM package (or SRPM). An SRPM package contains source code of software and `*.spec` file as you have created before. Then, you can transform SRPM to RPM package that contains compiled executables for particular CPU architecture, by compiling the SRPM on your computer, or by sending it to package building service such as [Fedora Copr](https://copr.fedorainfracloud.org/) or [Open Build System](http://openbuildservice.org/).
+A result of processing `*.spec` file is source RPM package (or SRPM). An SRPM package contains source code of software and `*.spec` file as you have created before. Then, you can transform SRPM to RPM package that contains executable binaries for particular CPU architecture, by compiling the SRPM on your computer, or by sending it to package building service such as [Fedora Copr](https://copr.fedorainfracloud.org/) or [Open Build System](http://openbuildservice.org/).
 
 Let's make `*.spec` file and build SRPM package for released source tarball first.
 
@@ -83,3 +83,20 @@ Now, when you have correct `*.spec` file in `~/rpmbuild/SPECS`, you need to pack
 $ spectool -g -A -R ~/rpmbuild/SPECS/topdax.spec
 ``` 
 It reads `*.spec` file, downloads source code specified in `Source0` field and stores it in `~/rpmbuild/SOURCES/`.
+
+All files in place, let's create source RPM! To do this, use [rpmbuild](https://linux.die.net/man/8/rpmbuild) command with the flag `-bs` and specify your `*.spec` file as an argument.
+```sh
+$ rpmbuild -bs ~/rpmbuild/SPECS/topdax.spec
+```
+`rpmbuild` stores source RPM in `~/rpmbuild/SRPMS/` folder, and adds the distro suffix to version: `topdax-0.1.0-1.fc27.src.rpm` package.
+
+## Build RPM for released source tarball
+To build binary RPM:
+```sh
+$ rpmbuild -rb ~/rpmbuild/SRPMS/topdax-0.1.0-1.fc27.src.rpm
+```
+
+This command compiles the application, runs unit tests, extracts debug information into a separate file and creates three packages in `~/rpmbuild/RPMS/x86_64/`:
+* `topdax-0.1.0-1.fc27.x86_64.rpm` that contains application binaries
+* `topdax-debuginfo-0.1.0-1.fc27.x86_64.rpm` that contains debug information required for generating crashdumps
+* `topdax-debugsource-0.1.0-1.fc27.x86_64.rpm` source code for tracing crashdump in debugger. 

@@ -82,4 +82,4 @@ Now, when you have correct `*.spec` file in `~/rpmbuild/SPECS`, you need to pack
 ```sh
 $ spectool -g -A -R ~/rpmbuild/SPECS/topdax.spec
 ``` 
-It reads `*.spec` file, downloads source code specified in `Source 0` field and stores it in `~/rpmbuild/SOURCES/`.
+It reads `*.spec` file, downloads source code specified in `Source0` field and stores it in `~/rpmbuild/SOURCES/`.

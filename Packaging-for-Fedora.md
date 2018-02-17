@@ -11,7 +11,7 @@ $ adduser packager
 $ usermod -a -G mock packager
 ```
 
-Now log as your new user and initialize RPM build tree:
+Now log as your new user and initialise RPM build tree:
 ```sh
 $ su --login packager
 $ rpmdev-setuptree

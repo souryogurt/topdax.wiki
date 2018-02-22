@@ -21,7 +21,7 @@ The last command creates `~/rpmbuild` directory that contains `BUILD`, `RPMS`, `
 You are starting to build binary package, by creating `*.spec` file that defines how to compile software, what the build and runtime dependencies, and what data to include in the final RPM.
 
 The `* .spec` file for the released version of software and version for testing is different in few details. Usually, you are building the RPM for the released source tarball attached to the tag on GitHub or stored on the project's server.
-However, a testing version of RPM usually made from a particular point in software development history, by grabbing snapshot of source code by yourself. So for testing, you should make source tarball yourself too and [define this difference](https://fedoraproject.org/wiki/Packaging:SourceURL) in `Source0:` field of `*.spec` file.
+However, a testing version of RPM usually made from a particular point in software development history, by grabbing a snapshot of source code by yourself. So for testing, you should make source tarball yourself too and [define this difference](https://fedoraproject.org/wiki/Packaging:SourceURL) in `Source0:` field of `*.spec` file.
 
 Another difference between testing version and released version of RPM is a value of `Version:` field that you [must fill according to guideline](https://fedoraproject.org/wiki/Packaging:Versioning).
 
@@ -84,7 +84,7 @@ $ spectool -g -A -R ~/rpmbuild/SPECS/topdax.spec
 ``` 
 It reads `*.spec` file, downloads source code specified in `Source0` field and stores it in `~/rpmbuild/SOURCES/`.
 
-All files in place, let's create source RPM! To do this, use [rpmbuild](https://linux.die.net/man/8/rpmbuild) command with the flag `-bs` and specify your `*.spec` file as an argument.
+All files in place, let's create source RPM! To do this, use [rpmbuild](https://linux.die.net/man/8/rpmbuild) command with the flag `-bs` to build SRPM and specify your `*.spec` file as an argument.
 ```sh
 $ rpmbuild -bs ~/rpmbuild/SPECS/topdax.spec
 ```
@@ -93,7 +93,7 @@ $ rpmbuild -bs ~/rpmbuild/SPECS/topdax.spec
 ## Build RPM for released source tarball
 To build binary RPM:
 ```sh
-$ rpmbuild -rb ~/rpmbuild/SRPMS/topdax-0.1.0-1.fc27.src.rpm
+$ rpmbuild -rb ~/rpmbuild/SRPMS/topdax-0.1.0-1.src.rpm
 ```
 
 This command compiles the application, runs unit tests, extracts debug information into a separate file and creates three packages in `~/rpmbuild/RPMS/x86_64/`:

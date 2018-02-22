@@ -105,3 +105,32 @@ You might find that the last command removes the `*.spec` file and corresponding
 ```sh
 $ rpm -Uvh ~/rpmbuild/SRPMS/topdax-0.1.0-1.fc27.src.rpm
 ```
+## Build RPM for released source tarball using Mock
+The `mock` tool can be used to build RPM in chroot for specific distributive, distributive version, and architecture. For example, let's build RPM for Fedora rawhide on x86_64:
+```sh
+$ mock -r fedora-rawhide-x86_64 --resultdir=~/rpmbuild/MOCK ~/rpmbuild/SRPMS/topdax-0.1.0-1.fc27.src.rpm
+```
+You can specify target using `-r` parameter. To list all supported targets just list `/etc/mock` folder. For example:
+```sh
+$ ls /etc/mock
+custom-1-aarch64.cfg   fedora-25-ppc64.cfg    fedora-28-ppc64.cfg
+custom-1-armhfp.cfg    fedora-25-ppc64le.cfg  fedora-28-ppc64le.cfg
+custom-1-i386.cfg      fedora-25-s390x.cfg    fedora-28-s390x.cfg
+custom-1-ppc64.cfg     fedora-25-x86_64.cfg   fedora-28-x86_64.cfg
+custom-1-ppc64le.cfg   fedora-26-aarch64.cfg  fedora-rawhide-aarch64.cfg
+custom-1-s390.cfg      fedora-26-armhfp.cfg   fedora-rawhide-armhfp.cfg
+custom-1-s390x.cfg     fedora-26-i386.cfg     fedora-rawhide-i386.cfg
+custom-1-x86_64.cfg    fedora-26-ppc64.cfg    fedora-rawhide-ppc64.cfg
+default.cfg            fedora-26-ppc64le.cfg  fedora-rawhide-ppc64le.cfg
+default.cfg.rpmnew     fedora-26-s390x.cfg    fedora-rawhide-s390x.cfg
+epel-5-i386.cfg        fedora-26-x86_64.cfg   fedora-rawhide-x86_64.cfg
+epel-5-x86_64.cfg      fedora-27-aarch64.cfg  logging.ini
+epel-6-i386.cfg        fedora-27-armhfp.cfg   mageia-6-armv5tl.cfg
+epel-6-ppc64.cfg       fedora-27-i386.cfg     mageia-6-armv7hl.cfg
+epel-6-x86_64.cfg      fedora-27-ppc64.cfg    mageia-6-i586.cfg
+epel-7-aarch64.cfg     fedora-27-ppc64le.cfg  mageia-6-x86_64.cfg
+epel-7-ppc64le.cfg     fedora-27-s390x.cfg    mageia-cauldron-armv5tl.cfg
+epel-7-x86_64.cfg      fedora-27-x86_64.cfg   mageia-cauldron-armv7hl.cfg
+fedora-25-aarch64.cfg  fedora-28-aarch64.cfg  mageia-cauldron-i586.cfg
+fedora-25-armhfp.cfg   fedora-28-armhfp.cfg   mageia-cauldron-x86_64.cfg
+fedora-25-i386.cfg     fedora-28-i386.cfg     site-defaults.cfg

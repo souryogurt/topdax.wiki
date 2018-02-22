@@ -100,3 +100,8 @@ This command compiles the application, runs unit tests, extracts debug informati
 * `topdax-0.1.0-1.fc27.x86_64.rpm` that contains application binaries
 * `topdax-debuginfo-0.1.0-1.fc27.x86_64.rpm` that contains debug information required for generating crashdumps
 * `topdax-debugsource-0.1.0-1.fc27.x86_64.rpm` source code for tracing crashdump in debugger. 
+
+You might find that the last command removes the `*.spec` file and corresponding source tarball. Do not worry! We can recover them using `rpm` command:
+```sh
+$ rpm -Uvh ~/rpmbuild/SRPMS/topdax-0.1.0-1.fc27.src.rpm
+```

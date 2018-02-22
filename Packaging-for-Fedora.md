@@ -93,7 +93,7 @@ $ rpmbuild -bs ~/rpmbuild/SPECS/topdax.spec
 ## Build RPM for released source tarball
 To build binary RPM:
 ```sh
-$ rpmbuild -rb ~/rpmbuild/SRPMS/topdax-0.1.0-1.src.rpm
+$ rpmbuild -rb ~/rpmbuild/SRPMS/topdax-0.1.0-1.fc27.src.rpm
 ```
 
 This command compiles the application, runs unit tests, extracts debug information into a separate file and creates three packages in `~/rpmbuild/RPMS/x86_64/`:

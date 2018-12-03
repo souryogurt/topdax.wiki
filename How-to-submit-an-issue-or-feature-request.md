@@ -16,7 +16,6 @@ Please, provide the following information:
 You can use this template to start quickly:
 
 ```Markdown
-## Summary
 Overview of functionality you wish to be implemented or fixed in software.
 
 ## Steps to reproduce

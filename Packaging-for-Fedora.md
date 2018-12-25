@@ -35,7 +35,7 @@ Create `*.spec` file, for the released source tarball in `~/rpmbuild/SPECS/` fol
 Use this `*.spec` file as a template:
 ```spec
 Name:           topdax
-Version:        0.1.0
+Version:        0.3.1
 Release:        1%{?dist}
 Summary:        Simple Linux application that renders triangle using Vulkan API
 
@@ -45,7 +45,10 @@ Source0:        https://github.com/souryogurt/%{name}/releases/download/v%{versi
 
 BuildRequires:  gcc
 BuildRequires:  make
-BuildRequires:  pkgconfig(check)
+# gl.h required to use glfw
+BuildRequires:  libGL-devel
+BuildRequires:  glfw-devel
+BuildRequires:  vulkan-devel
 
 %description
 Simple Linux application that renders triangle using Vulkan API.
@@ -69,6 +72,21 @@ make check
 %{_bindir}/%{name}
 
 %changelog
+* Tue Dec 25 2018 Egor Artemov <egor.artemov@gmail.com> - 0.3.1-1
+- LICENSE file now not installed as documentation
+
+
+* Mon Dec 24 2018 Egor Artemov <egor.artemov@gmail.com> - 0.3.0-1
+- Clearing window using Vulkan
+- Added SonarCube tests
+- Adding debug messages from Vulkan validation layers
+- Replaced libcheck by cgreen
+- Removed dependency on pkg-config. Using autoconf tests instead.
+
+
+* Fri Feb 23 2018 Egor Artemov <egor.artemov@gmail.com> - 0.1.0-2
+- Changed libcheck version
+
 * Sun Feb 11 2018 Egor Artemov <egor.artemov@gmail.com> - 0.1.0-1
 - First topdax package
 ```

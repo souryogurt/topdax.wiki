@@ -33,7 +33,7 @@ Let's make `*.spec` file and build SRPM package for released source tarball firs
 Create `*.spec` file, for the released source tarball in `~/rpmbuild/SPECS/` folder and name it same as a source tarball without version. For example, if source tarball called `topdax-0.1.0.tar.gz` then you must name the `*.spec` file as `topdax.spec`.
 
 Use this `*.spec` file as a template:
-```spec
+```specfile
 Name:           topdax
 Version:        0.3.1
 Release:        1%{?dist}
@@ -45,7 +45,6 @@ Source0:        https://github.com/souryogurt/%{name}/releases/download/v%{versi
 
 BuildRequires:  gcc
 BuildRequires:  make
-# gl.h required to use glfw
 BuildRequires:  libGL-devel
 BuildRequires:  glfw-devel
 BuildRequires:  vulkan-devel
@@ -75,14 +74,12 @@ make check
 * Tue Dec 25 2018 Egor Artemov <egor.artemov@gmail.com> - 0.3.1-1
 - LICENSE file now not installed as documentation
 
-
 * Mon Dec 24 2018 Egor Artemov <egor.artemov@gmail.com> - 0.3.0-1
 - Clearing window using Vulkan
 - Added SonarCube tests
 - Adding debug messages from Vulkan validation layers
 - Replaced libcheck by cgreen
 - Removed dependency on pkg-config. Using autoconf tests instead.
-
 
 * Fri Feb 23 2018 Egor Artemov <egor.artemov@gmail.com> - 0.1.0-2
 - Changed libcheck version

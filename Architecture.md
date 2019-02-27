@@ -5,6 +5,10 @@ This page describes an overall renderer design. This doc does not necessarily ex
 
 [Edit](https://www.planttext.com/?text=RP9DJuGm48Rl_HNDdjPL3buySDhLx2gNZM4Z9XhJZ32m3P-sPV4Z_dSf52ZghNtVpZCpBwob0g7gF2Cap41AUae55X4A5FIBq7FQtvQdD1QGuqNhorh44E8PTMcG-YZhJ97lgTpOkjgXiWbThJLGXKVWnVFXSND_SxVnziptzhVN3xlTrcS7xsdxOfwp8qBaKia_aQb1Ky2pKTDJGVXMSu6Cvv3WKe_IdMPp33txFNZ1rN8syx-O8FK6a2gh2Dxfod5eVsGDBwAoiOsiJ18KjZBbHwmeEyCaCv0DpbIDvfIWDXQhXRtBBsOCESy-M2NA2eNYABloSV4ES7cb2TtN8tRvHE-bgesD4BD_mB7H3OOu3E2rZkE-i_Nkhpb7adLxQV-m7m00)
 
+## Topdax module
+
+The `Topdax` is the main application module that contains an entry point. The code in this module is responsible only for configuring, initializing and terminating all subsystems, as well as running some "processing loop". It might contain code for parsing command line arguments.
+
 ## Swapchain initialization
 All resources required for rendering are initialized on the first frame. This includes at least swapchain and renderpass creation.
 

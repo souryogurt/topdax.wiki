@@ -7,7 +7,11 @@ This page describes an overall renderer design. This doc does not necessarily ex
 
 ## Topdax module
 
-The `Topdax` is the main application module that contains an entry point. The code in this module is responsible only for configuring, initializing and terminating all subsystems, as well as running some "processing loop". It might contain code for parsing command line arguments.
+The `topdax` is the main application module that contains an entry point. The code in this module is responsible only for configuring, initializing and terminating all subsystems, as well as running some "processing loop". It might contain code for parsing command line arguments.
+
+## Glfw_window module
+
+The `glfw_window` is the module that implements different interfaces on top of `glfw` window. For example, it implements an interface of creating and managing `VkSurface` and `VkSwapchain`, an interface of accepting user input. In other words, this module implements window system interfaces using `GLFW3` API.
 
 ## Swapchain initialization
 All resources required for rendering are initialized on the first frame. This includes at least swapchain and renderpass creation.

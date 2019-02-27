@@ -1,9 +1,9 @@
 This page describes an overall renderer design. This doc does not necessarily express the current state of the code. If you interested in the current state see another page with instructions about [building in-source documentation](building-in-source-documentation).
 
 ## Overview
-![class-diagram](https://www.plantuml.com/plantuml/svg/RP9DJuGm48Rl_HNDdjPL3buySDhLx2gNZM4Z9XhJZ32m3P-sPV4Z_dSf52ZghNtVpZCpBwob0g7gF2Cap41AUae55X4A5FIBq7FQtvQdD1QGuqNhorh44E8PTMcG-YZhJ97lgTpOkjgXiWbThJLGXKVWnVFXSND_SxVnziptzhVN3xlTrcS7xsdxOfwp8qBaKia_aQb1Ky2pKTDJGVXMSu6Cvv3WKe_IdMPp33txFNZ1rN8syx-O8FK6a2gh2Dxfod5eVsGDBwAoiOsiJ18KjZBbHwmeEyCaCv0DpbIDvfIWDXQhXRtBBsOCESy-M2NA2eNYABloSV4ES7cb2TtN8tRvHE-bgesD4BD_mB7H3OOu3E2rZkE-i_Nkhpb7adLxQV-m7m00)
+![class-diagram](https://www.plantuml.com/plantuml/svg/PLBBJiCm4BpxAwoUsa9-eEBGWbeQ8LKe4K428SiawzIAanZRgNd-EtOURGeNopkpC_kmbzfGPPfI89GAgZK-50gg31Ge_8Nm1UwYwQ5WYfPmwNZTA4PJcE45Jee8T2CC-XdakM2MM5vbjVNw06l5V5xSYUwsKGlQj0KjbUcUyih1p_7Zwlvckmft90ftjzSFcyqw8d7uj7xf5MGFD5jWpJ-1c04pb8iZvhhWbO6s4kxRxAQWwLl35H1UqXocllNsvYcfG4DbUgezPzx9r3AZxtWU1EEXnh2eynpK63aj3w6X_jNt7mSqMh6Z62sv-21IrHAKuQ3F4hphP3uvEaktP8II8lHz9Xoij-X3r3_IQyDOvptA-q-UMwAb2zm_-0K0)
 
-[Edit](https://www.planttext.com/?text=RP9DJuGm48Rl_HNDdjPL3buySDhLx2gNZM4Z9XhJZ32m3P-sPV4Z_dSf52ZghNtVpZCpBwob0g7gF2Cap41AUae55X4A5FIBq7FQtvQdD1QGuqNhorh44E8PTMcG-YZhJ97lgTpOkjgXiWbThJLGXKVWnVFXSND_SxVnziptzhVN3xlTrcS7xsdxOfwp8qBaKia_aQb1Ky2pKTDJGVXMSu6Cvv3WKe_IdMPp33txFNZ1rN8syx-O8FK6a2gh2Dxfod5eVsGDBwAoiOsiJ18KjZBbHwmeEyCaCv0DpbIDvfIWDXQhXRtBBsOCESy-M2NA2eNYABloSV4ES7cb2TtN8tRvHE-bgesD4BD_mB7H3OOu3E2rZkE-i_Nkhpb7adLxQV-m7m00)
+[Edit](https://www.planttext.com/?text=PLBBJiCm4BpxAwoUsa9-eEBGWbeQ8LKe4K428SiawzIAanZRgNd-EtOURGeNopkpC_kmbzfGPPfI89GAgZK-50gg31Ge_8Nm1UwYwQ5WYfPmwNZTA4PJcE45Jee8T2CC-XdakM2MM5vbjVNw06l5V5xSYUwsKGlQj0KjbUcUyih1p_7Zwlvckmft90ftjzSFcyqw8d7uj7xf5MGFD5jWpJ-1c04pb8iZvhhWbO6s4kxRxAQWwLl35H1UqXocllNsvYcfG4DbUgezPzx9r3AZxtWU1EEXnh2eynpK63aj3w6X_jNt7mSqMh6Z62sv-21IrHAKuQ3F4hphP3uvEaktP8II8lHz9Xoij-X3r3_IQyDOvptA-q-UMwAb2zm_-0K0)
 
 ## Topdax module
 
@@ -11,7 +11,7 @@ The `topdax` is the main application module that contains an entry point. The co
 
 ## Glfw_window module
 
-The `glfw_window` is the module that implements different interfaces on top of `glfw` window. For example, it implements an interface of creating and managing `VkSurface` and `VkSwapchain`, an interface of accepting user input. In other words, this module implements window system interfaces using `GLFW3` API.
+The `glfw_window` is the module that implements different interfaces on top of `glfw` window. For example, it implements an interface of creating and managing `VkSurface` and `VkSwapchain`, an interface of accepting user input. In other words, this module implements window system interfaces using `GLFW3` API, `VK_KHR_surface` and `VK_KHR_swapchain` extensions.
 
 ## Swapchain initialization
 All resources required for rendering are initialized on the first frame. This includes at least swapchain and renderpass creation.

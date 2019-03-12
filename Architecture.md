@@ -13,6 +13,10 @@ The `topdax` is the main application module that contains an entry point. The co
 
 The `glfw_window` is the module that implements different interfaces on top of `glfw` window. For example, it implements an interface of creating and managing `VkSurface` and `VkSwapchain`, an interface of accepting user input. In other words, this module implements window system interfaces using `GLFW3` API, `VK_KHR_surface` and `VK_KHR_swapchain` extensions.
 
+## Initialization
+Almost all current subsystems requiring 
+
+
 ## Swapchain initialization
 All resources required for rendering are initialized on the first frame. This includes at least swapchain and renderpass creation.
 
